@@ -50,14 +50,6 @@
 	},
 	"clock": {
 		"format": "{:%I:%M %p · %a %d %b}",
-		"tooltip-format": "{calendar}",
-		"calendar": {
-			"format": {
-				"months": "<span color='#D3D04F'><b>{}</b></span>",
-				"days": "<span color='#93B1A6'><b>{}</b></span>",
-				"weekdays": "<span color='#8EAC50'><b>{}</b></span>",
-				"today": "<span color='#8EAC50'><b><u>{}</u></b></span>"
-			}
-		}
+		"tooltip": false
 	}
 }
