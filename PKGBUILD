@@ -42,8 +42,6 @@ depends=(
     'wl-clipboard'
     'jq'
     'libnotify'
-    'cliphist'
-    'copyq'
 )
 
 package() {
