@@ -17,6 +17,7 @@ hl.monitor({
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
+hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
@@ -144,9 +145,18 @@ hl.config({
         numlock_by_default = true,
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll       = false,
+            tap_to_click         = true,
+            disable_while_typing = true,
         },
     },
+})
+
+-- 3-finger swipe to switch workspaces
+hl.gesture({
+    fingers   = 3,
+    direction = "horizontal",
+    action    = "workspace",
 })
 
 
@@ -166,7 +176,10 @@ hl.bind(super .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(super .. " + P", hl.dsp.window.pseudo())
 hl.bind(alt .. " + F", hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(super .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
-hl.bind("PRINT", hl.dsp.exec_cmd('grim -g "$(slurp)" /home/shyamin/Pictures/Screenshots/SC-"$(date +"%Y%m%d%I%M%S%p")".png'))
+hl.bind("PRINT",                  hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh area"))
+hl.bind("SHIFT + PRINT",          hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh full"))
+hl.bind(alt .. " + PRINT",        hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh window"))
+hl.bind(super .. " + SHIFT + S",  hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh area"))
 
 -- Workspaces
 for i = 1, 10 do
@@ -198,7 +211,7 @@ hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDI
 hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),    { locked = true, repeating = true })
 hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),   { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("lightctl ups"),                                 { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("lightctl up"),                                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("lightctl down"),                                { locked = true, repeating = true })
 
 -- Requires playerctl
@@ -220,14 +233,43 @@ hl.window_rule({
     float = true,
 })
 
--- RULES (DEFAULT) — kept disabled, mirrors commented-out rules in old hyprland.conf
--- hl.window_rule({
---     name  = "suppress-maximize-events",
---     match = { class = ".*" },
---     suppress_event = "maximize",
--- })
--- hl.window_rule({
---     name  = "fix-xwayland-drags",
---     match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
---     no_focus = true,
--- })
+-- Ignore maximize requests from apps
+hl.window_rule({
+    name  = "suppress-maximize-events",
+    match = { class = ".*" },
+    suppress_event = "maximize",
+})
+
+-- Fix XWayland drag issues
+hl.window_rule({
+    name  = "fix-xwayland-drags",
+    match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
+    no_focus = true,
+})
+
+-- File pickers and dialogs: float, centered
+hl.window_rule({
+    name  = "float-file-dialogs",
+    match = { title = "^(Open File|Open Files|Open Folder|Save File|Save As|Select a File|File Upload|Choose Files?)(.*)$" },
+    float  = true,
+    center = true,
+    size   = "960 640",
+})
+
+hl.window_rule({
+    name  = "float-portal-dialogs",
+    match = { class = "^(xdg-desktop-portal-gtk|org.freedesktop.impl.portal.desktop.gtk|hyprpolkitagent|org.hyprland.polkitagent)$" },
+    float  = true,
+    center = true,
+})
+
+-- Picture-in-picture: small, pinned to the bottom-right corner
+hl.window_rule({
+    name  = "pip",
+    match = { title = "^(Picture-in-Picture|Picture in picture)$" },
+    float             = true,
+    pin               = true,
+    keep_aspect_ratio = true,
+    size              = "480 270",
+    move              = "monitor_w-490 monitor_h-280",
+})
