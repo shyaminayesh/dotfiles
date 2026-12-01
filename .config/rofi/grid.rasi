@@ -15,11 +15,11 @@
 window {
     fullscreen:       true;
     background-color: @bg;
-    padding:          8% 16% 4%;
+    padding:          0 16%;
 }
 
 mainbox {
-    children: [ inputbar, listview ];
+    children: [ dummy, inputbar, listview, dummy ];
     spacing:  56px;
 }
 
@@ -30,7 +30,7 @@ inputbar {
     spacing:          12px;
     border:           1px;
     border-color:     @border;
-    border-radius:    24px;
+    border-radius:    10px;
     background-color: @surface;
 }
 
@@ -52,6 +52,8 @@ listview {
     dynamic:       false;
     cycle:         false;
     scrollbar:     false;
+    expand:        false;
+    flow:          horizontal;
     spacing:       24px;
 }
 
@@ -68,7 +70,7 @@ element selected {
 }
 
 element-icon {
-    size:             72px;
+    size:             56px;
     horizontal-align: 0.5;
     cursor:           inherit;
 }
