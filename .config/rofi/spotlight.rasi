@@ -4,18 +4,19 @@ configuration {
     modi:                "combi";
     combi-modes:         "drun,window";
     combi-display-format: "{text}";
+    font:                "Adwaita Sans 12";
     display-combi:       "󰍉";
     markup-rows:         true;
-    drun-display-format: "{name}<span size='small' alpha='55%'>   Application</span>";
-    window-format:       "{t}<span size='small' alpha='55%'>   {c}</span>";
+    drun-display-format: "{name}<span size='small' alpha='60%'>   Application</span>";
+    window-format:       "{t}<span size='small' alpha='60%'>   {c}</span>";
 }
 
 * {
-    bg:        #1c1c1cc7;
+    bg:        #262626b8;
     line:      #ffffff14;
-    fg:        #f0f0f0;
-    fg-dim:    #9a9a9a;
-    selected:  #ffffff1f;
+    fg:        #f5f5f5;
+    fg-dim:    #a0a0a0;
+    selected:  #0a84ff;
 
     background-color: transparent;
     text-color:       @fg;
@@ -27,8 +28,8 @@ window {
     y-offset:         22%;
     width:            680px;
     border:           1px;
-    border-color:     #ffffff1a;
-    border-radius:    14px;
+    border-color:     #ffffff24;
+    border-radius:    16px;
     background-color: @bg;
 }
 
@@ -39,20 +40,20 @@ mainbox {
 
 inputbar {
     children:      [ prompt, entry ];
-    padding:       16px 20px;
+    padding:       18px 22px;
     spacing:       14px;
     border:        0 0 1px 0;
     border-color:  @line;
 }
 
 prompt {
-    font:           "JetBrainsMono Nerd Font 18";
+    font:           "JetBrainsMono Nerd Font 20";
     text-color:     @fg-dim;
     vertical-align: 0.5;
 }
 
 entry {
-    font:              "JetBrainsMono Nerd Font 17";
+    font:              "Adwaita Sans 20";
     placeholder:       "Spotlight Search";
     placeholder-color: @fg-dim;
     vertical-align:    0.5;
@@ -60,19 +61,19 @@ entry {
 }
 
 listview {
-    lines:     8;
+    lines:     7;
     columns:   1;
     dynamic:   true;
     fixed-height: true;
     scrollbar: false;
-    padding:   8px;
-    spacing:   2px;
+    padding:   10px;
+    spacing:   3px;
 }
 
 element {
-    padding:       8px 12px;
+    padding:       9px 14px;
     spacing:       14px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor:        pointer;
 }
 
@@ -80,8 +81,12 @@ element selected {
     background-color: @selected;
 }
 
+element-text selected {
+    text-color: #ffffff;
+}
+
 element-icon {
-    size:   28px;
+    size:   32px;
     cursor: inherit;
 }
 
