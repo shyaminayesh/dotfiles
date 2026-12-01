@@ -23,7 +23,7 @@ tooltip label {
 
 #workspaces,
 #clock,
-#backlight, #pulseaudio, #temperature, #battery, #network, #tray, #custom-sidebar {
+#backlight, #pulseaudio, #temperature, #battery, #network, #tray {
     background: rgba(13, 17, 23, 0.92);
     border: 1px solid #21262d;
     padding: 0 12px;
@@ -71,18 +71,14 @@ tooltip label {
     border-right: none;
     padding-left: 16px;
 }
-#pulseaudio, #temperature, #battery, #network, #tray {
+#pulseaudio, #temperature, #battery, #network {
     border-left: none;
     border-right: none;
 }
-#custom-sidebar {
+#tray {
     border-radius: 0 17px 17px 0;
     border-left: none;
     padding-right: 16px;
-}
-
-#custom-sidebar.has {
-    color: #D3D04F;
 }
 
 #pulseaudio { color: #8EAC50; }

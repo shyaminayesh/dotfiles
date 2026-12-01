@@ -1,20 +1,13 @@
 {
 	"position": "top", "layer": "top", "height": 34, "margin": "8 10 0", "spacing": 0,
 	"modules-left": ["hyprland/workspaces"], "modules-center": ["clock"],
-	"modules-right": ["backlight", "pulseaudio", "temperature", "battery", "network", "tray", "custom/sidebar"],
+	"modules-right": ["backlight", "pulseaudio", "temperature", "battery", "network", "tray"],
 	"hyprland/workspaces": {
 		"format": "{id}",
 		"on-scroll-up": "hyprctl dispatch workspace e+1",
 		"on-scroll-down": "hyprctl dispatch workspace e-1"
 	},
 	"tray": { "icon-size": 16, "spacing": 12 },
-	"custom/sidebar": {
-		"exec": "~/.config/waybar/scripts/notifications.sh bell",
-		"return-type": "json",
-		"interval": 2,
-		"on-click": "~/.config/waybar/scripts/sidebar-toggle.sh",
-		"tooltip": false
-	},
 	"network": {
 		"format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
 		"format-wifi": "{icon}",
