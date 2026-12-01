@@ -5,7 +5,7 @@
 	"exclusive": false,
 	"start_hidden": true,
 	"width": 340,
-	"margin": "52 10 10 0",
+	"margin": "10 10 10 0",
 	"modules-left": [
 		"custom/notifications-header",
 		"custom/notifications"
