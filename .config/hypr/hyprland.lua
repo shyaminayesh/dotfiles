@@ -81,8 +81,8 @@ hl.config({
 
         blur = {
             enabled  = true,
-            size     = 3,
-            passes   = 1,
+            size     = 8,
+            passes   = 3,
             vibrancy = 0.1696,
         },
     },
@@ -174,6 +174,7 @@ hl.bind(alt .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(super .. " + M", hl.dsp.exit())
 hl.bind(ctrl .. " + space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(super .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
+hl.bind(super .. " + space", hl.dsp.exec_cmd("rofi -show combi -theme spotlight"))
 hl.bind(super .. " + P", hl.dsp.window.pseudo())
 hl.bind(alt .. " + F", hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(super .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
@@ -273,4 +274,12 @@ hl.window_rule({
     keep_aspect_ratio = true,
     size              = "480 270",
     move              = "monitor_w-490 monitor_h-280",
+})
+
+-- Frosted blur behind rofi (Spotlight + Launchpad)
+hl.layer_rule({
+    name  = "rofi-blur",
+    match = { namespace = "^rofi$" },
+    blur         = true,
+    ignore_alpha = 0,
 })

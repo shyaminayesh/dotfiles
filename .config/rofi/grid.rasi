@@ -1,12 +1,12 @@
-/* GNOME-style app grid: full-screen, centered search, icons with names below */
+/* macOS Launchpad-style: full-screen grid over the blurred desktop */
 
 * {
-    bg:        #121212;
-    surface:   #1e1e1e;
+    bg:        #0000008c;
+    surface:   #ffffff1a;
     border:    #2a2a2a;
     fg:        #e8e8e8;
     fg-dim:    #9a9a9a;
-    selected:  #ffffff14;
+    selected:  #ffffff1f;
 
     background-color: transparent;
     text-color:       @fg;
@@ -15,7 +15,7 @@
 window {
     fullscreen:       true;
     background-color: @bg;
-    padding:          0 16%;
+    padding:          0 12%;
 }
 
 mainbox {
@@ -25,7 +25,7 @@ mainbox {
 
 inputbar {
     children:         [ prompt, entry ];
-    margin:           0 22%;
+    margin:           0 27%;
     padding:          12px 16px;
     spacing:          10px;
     border:           0;
@@ -46,7 +46,7 @@ entry {
 }
 
 listview {
-    columns:       5;
+    columns:       7;
     lines:         4;
     fixed-columns: true;
     fixed-height:  true;
@@ -71,7 +71,7 @@ element selected {
 }
 
 element-icon {
-    size:             56px;
+    size:             64px;
     horizontal-align: 0.5;
     cursor:           inherit;
 }
