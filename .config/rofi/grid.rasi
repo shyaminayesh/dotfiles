@@ -1,13 +1,12 @@
 /* GNOME-style app grid: full-screen, centered search, icons with names below */
 
 * {
-    bg:        #0d1117;
-    surface:   #161b22;
-    border:    #21262d;
-    fg:        #c9d1d9;
-    fg-dim:    #8b949e;
-    accent:    #5C8374;
-    selected:  #5C837459;
+    bg:        #1e1e1e;
+    surface:   #2a2a2a;
+    border:    #333333;
+    fg:        #e8e8e8;
+    fg-dim:    #9a9a9a;
+    selected:  #ffffff1a;
 
     background-color: transparent;
     text-color:       @fg;
@@ -16,22 +15,22 @@
 window {
     fullscreen:       true;
     background-color: @bg;
-    padding:          7% 14% 4%;
+    padding:          8% 16% 4%;
 }
 
 mainbox {
     children: [ inputbar, listview ];
-    spacing:  48px;
+    spacing:  56px;
 }
 
 inputbar {
     children:         [ prompt, entry ];
-    margin:           0 30%;
-    padding:          12px 18px;
+    margin:           0 28%;
+    padding:          14px 20px;
     spacing:          12px;
     border:           1px;
     border-color:     @border;
-    border-radius:    22px;
+    border-radius:    24px;
     background-color: @surface;
 }
 
@@ -46,21 +45,21 @@ entry {
 }
 
 listview {
-    columns:       6;
+    columns:       5;
     lines:         4;
     fixed-columns: true;
     fixed-height:  true;
     dynamic:       false;
     cycle:         false;
     scrollbar:     false;
-    spacing:       16px;
+    spacing:       24px;
 }
 
 element {
     orientation:   vertical;
-    padding:       20px 10px 16px;
-    spacing:       12px;
-    border-radius: 14px;
+    padding:       22px 12px 18px;
+    spacing:       14px;
+    border-radius: 16px;
     cursor:        pointer;
 }
 
@@ -69,7 +68,7 @@ element selected {
 }
 
 element-icon {
-    size:             64px;
+    size:             72px;
     horizontal-align: 0.5;
     cursor:           inherit;
 }
@@ -81,5 +80,5 @@ element-text {
 }
 
 element-text selected {
-    text-color: #f0f6fc;
+    text-color: #ffffff;
 }
