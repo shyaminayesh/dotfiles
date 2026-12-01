@@ -1,0 +1,85 @@
+/* GNOME-style app grid: full-screen, centered search, icons with names below */
+
+* {
+    bg:        #0d1117;
+    surface:   #161b22;
+    border:    #21262d;
+    fg:        #c9d1d9;
+    fg-dim:    #8b949e;
+    accent:    #5C8374;
+    selected:  #5C837459;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    fullscreen:       true;
+    background-color: @bg;
+    padding:          7% 14% 4%;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing:  48px;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    margin:           0 30%;
+    padding:          12px 18px;
+    spacing:          12px;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    22px;
+    background-color: @surface;
+}
+
+prompt {
+    text-color: @fg-dim;
+}
+
+entry {
+    placeholder:       "Search apps";
+    placeholder-color: @fg-dim;
+    cursor:            text;
+}
+
+listview {
+    columns:       6;
+    lines:         4;
+    fixed-columns: true;
+    fixed-height:  true;
+    dynamic:       false;
+    cycle:         false;
+    scrollbar:     false;
+    spacing:       16px;
+}
+
+element {
+    orientation:   vertical;
+    padding:       20px 10px 16px;
+    spacing:       12px;
+    border-radius: 14px;
+    cursor:        pointer;
+}
+
+element selected {
+    background-color: @selected;
+}
+
+element-icon {
+    size:             64px;
+    horizontal-align: 0.5;
+    cursor:           inherit;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    cursor:           inherit;
+}
+
+element-text selected {
+    text-color: #f0f6fc;
+}

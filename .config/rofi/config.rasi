@@ -1,0 +1,15 @@
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    terminal: "alacritty";
+    font: "JetBrainsMono Nerd Font 11";
+
+    drun-display-format: "{name}";
+    display-drun: "󰍉";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    case-sensitive: false;
+}
+
+@theme "grid"
