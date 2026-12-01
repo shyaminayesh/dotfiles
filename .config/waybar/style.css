@@ -1,65 +1,90 @@
 * {
-    font-size: 16px;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
     font-weight: bold;
-    font-family: "JetBrainsMono Nerd Font, monospace, sans-serif";
+    min-height: 0;
+    border: none;
 }
 
 window#waybar {
+    background: transparent;
     color: #93B1A6;
-    border-radius: 6px;
-    background: #0d1117;
 }
 
 tooltip {
-    border-radius: 8px;
     background: #0d1117;
-    border: 1px solid #21262d
+    border: 1px solid #5C8374;
+    border-radius: 10px;
 }
 
 tooltip label {
     color: #93B1A6;
 }
 
-#workspaces button:not(:last-child) {
-    margin-right: 4px;
+#workspaces,
+#clock,
+#backlight, #pulseaudio, #temperature, #battery, #network, #tray {
+    background: rgba(13, 17, 23, 0.92);
+    border: 1px solid #21262d;
+    padding: 0 12px;
+    margin: 0;
+}
+
+#workspaces {
+    border-radius: 17px;
+    padding: 0 4px;
+}
+
+#workspaces button {
+    color: #5C8374;
+    padding: 0 8px;
+    margin: 4px 1px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
 }
 
 #workspaces button:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(147, 177, 166, 0.12);
+    box-shadow: none;
 }
 
-#workspaces button.active, #workspaces button.active:hover {
+#workspaces button.active {
     color: #0d1117;
-    background: #5C8374;
+    background: #93B1A6;
+    padding: 0 14px;
 }
 
-#clock, #battery, #pulseaudio, #network, #bluetooth, #temperature, #workspaces, #backlight {
-    padding: 0px 14px;
-}
-
-#tray {
-    padding: 0px 16px;
-}
-
-#network {
-    border-radius: 24px 0 0 24px;
-    padding-left: 24px;
-}
-
-#battery.warning {
-    color: orange;
-}
-
-#battery.critical {
-    color: red;
-}
-
-#temperature.critical {
-    color: red;
+#workspaces button.urgent {
+    color: #0d1117;
+    background: #D3D04F;
 }
 
 #clock {
-    padding-right: 16px;
-    border-radius: 0 16px 16px 0;
-    background-color: transparent;
+    border-radius: 17px;
+    padding: 0 16px;
+    color: #c9d1d9;
 }
+
+/* right island: one continuous pill */
+#backlight {
+    border-radius: 17px 0 0 17px;
+    border-right: none;
+    padding-left: 16px;
+}
+#pulseaudio, #temperature, #battery, #network {
+    border-left: none;
+    border-right: none;
+}
+#tray {
+    border-radius: 0 17px 17px 0;
+    border-left: none;
+    padding-right: 16px;
+}
+
+#pulseaudio { color: #8EAC50; }
+#pulseaudio.muted { color: #6e7681; }
+#temperature.critical { color: #f85149; }
+#battery.charging, #battery.plugged { color: #8EAC50; }
+#battery.warning:not(.charging) { color: #D3D04F; }
+#battery.critical:not(.charging) { color: #f85149; }
+#network.disconnected { color: #6e7681; }
