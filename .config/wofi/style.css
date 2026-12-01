@@ -1,50 +1,55 @@
 * {
-    font-family: "JetBrains Mono", "Iosevka Nerd Font", archcraft, sans-serif;
-    font-size: 12px;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
 }
 
 #window {
-	background-color: #1e1e2e;
-	color: #d9e0ee;
-	border: 2px solid #262636;
-	border-radius: 0px;
+    background-color: #0d1117;
+    color: #c9d1d9;
+    border: 1px solid #21262d;
+    border-radius: 8px;
 }
 
 #outer-box {
-	padding: 20px;
+    padding: 16px;
 }
 
 #input {
-	background-color: #262636;
-	border: 0px solid #89b4fa;
-	padding: 8px 12px;
+    background-color: #161b22;
+    color: #c9d1d9;
+    border: 1px solid #21262d;
+    border-radius: 17px;
+    padding: 8px 14px;
+    box-shadow: none;
+}
+
+#input:focus {
+    border-color: #5C8374;
 }
 
 #scroll {
-	margin-top: 20px;
-}
-
-#img {
-	padding-right: 8px;
-}
-
-#text {
-	color: #d9e0ee;
-}
-
-#text:selected {
-	color: #1e1e2e;
+    margin-top: 12px;
 }
 
 #entry {
-	padding: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
 }
 
 #entry:selected {
-	background-color: #89b4fa;
-	color: #1e1e2e;
+    background-color: #5C8374;
+    outline: none;
 }
 
-#input, #entry:selected {
-	border-radius: 4px;
+#img {
+    margin-right: 10px;
+}
+
+#text {
+    color: #c9d1d9;
+}
+
+#text:selected {
+    color: #0d1117;
+    font-weight: bold;
 }
