@@ -31,7 +31,7 @@ tooltip label {
 }
 
 #workspaces {
-    border-radius: 17px;
+    border-radius: 8px;
     padding: 0 4px;
 }
 
@@ -39,7 +39,7 @@ tooltip label {
     color: #5C8374;
     padding: 0 8px;
     margin: 4px 1px;
-    border-radius: 12px;
+    border-radius: 6px;
     transition: all 0.2s ease;
 }
 
@@ -60,23 +60,23 @@ tooltip label {
 }
 
 #clock {
-    border-radius: 17px;
+    border-radius: 8px;
     padding: 0 16px;
     color: #c9d1d9;
 }
 
 /* right island: one continuous pill */
 #backlight {
-    border-radius: 17px 0 0 17px;
+    border-radius: 8px 0 0 8px;
     border-right: none;
     padding-left: 16px;
 }
-#pulseaudio, #temperature, #battery, #network {
+#pulseaudio, #temperature, #battery, #tray {
     border-left: none;
     border-right: none;
 }
-#tray {
-    border-radius: 0 17px 17px 0;
+#network {
+    border-radius: 0 8px 8px 0;
     border-left: none;
     padding-right: 16px;
 }

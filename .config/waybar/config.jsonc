@@ -1,7 +1,7 @@
 {
 	"position": "top", "layer": "top", "height": 34, "margin": "8 10 0", "spacing": 0,
 	"modules-left": ["hyprland/workspaces"], "modules-center": ["clock"],
-	"modules-right": ["backlight", "pulseaudio", "temperature", "battery", "network", "tray"],
+	"modules-right": ["backlight", "pulseaudio", "temperature", "battery", "tray", "network"],
 	"hyprland/workspaces": {
 		"format": "{id}",
 		"on-scroll-up": "hyprctl dispatch workspace e+1",
