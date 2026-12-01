@@ -1,23 +1,37 @@
 #!/usr/bin/env bash
-# Info row for hyprlock: battery, then the current song if one is playing.
+# hyprlock helpers.
+#   lockinfo.sh        info row: battery (if present), then the current song
+#   lockinfo.sh hint   unlock hint, depending on whether PAM uses the fingerprint
+
+if [ "$1" = "hint" ]; then
+    if grep -qE '^\s*auth\s.*pam_fprintd' /etc/pam.d/hyprlock 2>/dev/null; then
+        echo "󰈷  Fingerprint first, password if it fails"
+    else
+        echo "󰌾  Type your password to unlock"
+    fi
+    exit 0
+fi
+
+out=""
 
 bat=/sys/class/power_supply/BAT0
-cap=$(cat $bat/capacity 2>/dev/null)
-status=$(cat $bat/status 2>/dev/null)
-
-icons=(󰂎 󰁺 󰁻 󰁼 󰁽 󰁾 󰁿 󰂀 󰂁 󰂂 󰁹)
-if [ "$status" = "Charging" ]; then
-    icon=󰂄
-else
-    icon=${icons[$((cap / 10))]}
+if [ -r "$bat/capacity" ]; then
+    cap=$(cat $bat/capacity)
+    status=$(cat $bat/status 2>/dev/null)
+    icons=(󰂎 󰁺 󰁻 󰁼 󰁽 󰁾 󰁿 󰂀 󰂁 󰂂 󰁹)
+    if [ "$status" = "Charging" ]; then
+        icon=󰂄
+    else
+        icon=${icons[$((cap / 10))]}
+    fi
+    out="$icon  $cap%"
 fi
-out="$icon  $cap%"
 
 song=$(playerctl metadata --format '{{artist}} — {{title}}' 2>/dev/null)
 if [ -n "$song" ]; then
     [ ${#song} -gt 48 ] && song="${song:0:47}…"
     song=${song//&/&amp;}
-    out="$out   ·   󰎈  $song"
+    out="${out:+$out   ·   }󰎈  $song"
 fi
 
 echo "$out"
