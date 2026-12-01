@@ -1,13 +1,49 @@
+[window]
+padding = { x = 12, y = 10 }
+dynamic_padding = true
+
 [font]
-size = 10
+normal = { family = "JetBrainsMono Nerd Font" }
+size = 11
 
 [colors.primary]
-background = "#1d1d1d"
-foreground = "#ffffff"
+background = "#0d1117"
+foreground = "#c9d1d9"
+
+[colors.cursor]
+text = "#0d1117"
+cursor = "#93B1A6"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2d4a42"
+
+[colors.normal]
+black = "#21262d"
+red = "#f85149"
+green = "#8EAC50"
+yellow = "#D3D04F"
+blue = "#58a6ff"
+magenta = "#bc8cff"
+cyan = "#93B1A6"
+white = "#b1bac4"
+
+[colors.bright]
+black = "#6e7681"
+red = "#ff7b72"
+green = "#a5c46a"
+yellow = "#e3e07a"
+blue = "#79c0ff"
+magenta = "#d2a8ff"
+cyan = "#b4d0c6"
+white = "#f0f6fc"
 
 [cursor.style]
 shape = "Beam"
 blinking = "On"
+
+[selection]
+save_to_clipboard = true
 
 [mouse]
 hide_when_typing = true
