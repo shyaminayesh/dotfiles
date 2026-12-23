@@ -10,6 +10,7 @@ hl.monitor({
     mode     = "preferred",
     position = "auto",
     scale    = 1,
+    supports_wide_color = false,
 })
 
 
