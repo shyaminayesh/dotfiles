@@ -83,6 +83,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
+    hl.exec_cmd("brave --restore-last-session", { workspace = 1 })
     hl.exec_cmd("slack", { workspace = "9 silent" })
 end)
 
