@@ -13,6 +13,33 @@ hl.monitor({
     supports_wide_color = false,
 })
 
+-- Laptop screen off while an external monitor is connected; back on when unplugged.
+local LAPTOP = "eDP-1"
+
+local function apply_monitor_layout(removed)
+    local removed_name = type(removed) == "table" and removed.name or nil
+    local has_external, laptop_enabled = false, nil
+    for _, m in ipairs(hl.get_monitors({ all = true })) do
+        if m.name == LAPTOP then
+            laptop_enabled = m.enabled
+        elseif m.name ~= removed_name then
+            has_external = true
+        end
+    end
+    if laptop_enabled == nil then return end -- laptop output not known yet
+
+    if has_external and laptop_enabled then
+        hl.monitor({ output = LAPTOP, disabled = true })
+    elseif not has_external and not laptop_enabled then
+        hl.monitor({ output = LAPTOP, mode = "preferred", position = "auto", scale = 1 })
+    end
+end
+
+apply_monitor_layout()
+hl.on("hyprland.start", function() apply_monitor_layout() end)
+hl.on("monitor.added", function() apply_monitor_layout() end)
+hl.on("monitor.removed", function(m) apply_monitor_layout(m) end)
+
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
