@@ -14,7 +14,7 @@ hl.monitor({
 })
 
 -- Desk monitor connected -> it becomes the only (primary) screen, laptop off.
--- Any other display (TV, projector) -> mirrors the current primary screen.
+-- Otherwise any other display (TV, projector) mirrors the laptop screen.
 local LAPTOP = "eDP-1"
 local DESK_MONITORS = { "PA278CV RCLMQS049586" } -- substrings of `hyprctl monitors` description
 
@@ -37,20 +37,20 @@ local function apply_monitor_layout(removed)
     end
     if not laptop then return end -- laptop output not known yet
 
-    local primary = LAPTOP
     if desk then
-        primary = desk.name
         if desk.x ~= 0 or desk.y ~= 0 then
             hl.monitor({ output = desk.name, mode = "preferred", position = "0x0", scale = 1, supports_wide_color = false })
         end
         if laptop.enabled then hl.monitor({ output = LAPTOP, disabled = true }) end
-    elseif not laptop.enabled then
-        hl.monitor({ output = LAPTOP, mode = "preferred", position = "0x0", scale = 1 })
+        return
     end
 
+    if not laptop.enabled then
+        hl.monitor({ output = LAPTOP, mode = "preferred", position = "0x0", scale = 1 })
+    end
     for _, m in ipairs(others) do
         if not m.is_mirror then
-            hl.monitor({ output = m.name, mode = "preferred", position = "auto", scale = 1, mirror = primary })
+            hl.monitor({ output = m.name, mode = "preferred", position = "auto", scale = 1, mirror = LAPTOP })
         end
     end
 end
