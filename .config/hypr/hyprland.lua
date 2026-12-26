@@ -13,25 +13,45 @@ hl.monitor({
     supports_wide_color = false,
 })
 
--- Laptop screen off while an external monitor is connected; back on when unplugged.
+-- Desk monitor connected -> it becomes the only (primary) screen, laptop off.
+-- Any other display (TV, projector) -> mirrors the current primary screen.
 local LAPTOP = "eDP-1"
+local DESK_MONITORS = { "PA278CV RCLMQS049586" } -- substrings of `hyprctl monitors` description
+
+local function is_desk(m)
+    for _, id in ipairs(DESK_MONITORS) do
+        if m.description:find(id, 1, true) then return true end
+    end
+    return false
+end
 
 local function apply_monitor_layout(removed)
     local removed_name = type(removed) == "table" and removed.name or nil
-    local has_external, laptop_enabled = false, nil
+    local laptop, desk, others = nil, nil, {}
     for _, m in ipairs(hl.get_monitors({ all = true })) do
         if m.name == LAPTOP then
-            laptop_enabled = m.enabled
+            laptop = m
         elseif m.name ~= removed_name then
-            has_external = true
+            if not desk and is_desk(m) then desk = m else others[#others + 1] = m end
         end
     end
-    if laptop_enabled == nil then return end -- laptop output not known yet
+    if not laptop then return end -- laptop output not known yet
 
-    if has_external and laptop_enabled then
-        hl.monitor({ output = LAPTOP, disabled = true })
-    elseif not has_external and not laptop_enabled then
-        hl.monitor({ output = LAPTOP, mode = "preferred", position = "auto", scale = 1 })
+    local primary = LAPTOP
+    if desk then
+        primary = desk.name
+        if desk.x ~= 0 or desk.y ~= 0 then
+            hl.monitor({ output = desk.name, mode = "preferred", position = "0x0", scale = 1, supports_wide_color = false })
+        end
+        if laptop.enabled then hl.monitor({ output = LAPTOP, disabled = true }) end
+    elseif not laptop.enabled then
+        hl.monitor({ output = LAPTOP, mode = "preferred", position = "0x0", scale = 1 })
+    end
+
+    for _, m in ipairs(others) do
+        if not m.is_mirror then
+            hl.monitor({ output = m.name, mode = "preferred", position = "auto", scale = 1, mirror = primary })
+        end
     end
 end
 
