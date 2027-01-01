@@ -19,6 +19,7 @@ Hyprland desktop on Arch Linux.
 | `.config/avizo/` | Volume/brightness OSD |
 | `.config/alacritty/` | Terminal |
 | `.config/gtk-3.0/`, `.config/gtk-4.0/` | Dark GTK theme (adw-gtk3-dark) |
+| `.config/act/actrc` | act (local GitHub Actions): runner label → image mappings |
 | `PKGBUILD` | `shyamin-base` meta package with everything the configs use |
 
 ## Install
