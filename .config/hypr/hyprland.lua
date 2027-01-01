@@ -25,13 +25,12 @@ local function is_desk(m)
     return false
 end
 
-local function apply_monitor_layout(removed)
-    local removed_name = type(removed) == "table" and removed.name or nil
+local function apply_monitor_layout()
     local laptop, desk, others = nil, nil, {}
     for _, m in ipairs(hl.get_monitors({ all = true })) do
         if m.name == LAPTOP then
             laptop = m
-        elseif m.name ~= removed_name then
+        elseif m.name ~= "FALLBACK" and m.enabled then -- FALLBACK: Hyprland's placeholder when no screen is left
             if not desk and is_desk(m) then desk = m else others[#others + 1] = m end
         end
     end
@@ -46,7 +45,8 @@ local function apply_monitor_layout(removed)
     end
 
     if not laptop.enabled then
-        hl.monitor({ output = LAPTOP, mode = "preferred", position = "0x0", scale = 1 })
+        -- disabled = false must be explicit: monitor rules merge, so the earlier disabled = true would stick
+        hl.monitor({ output = LAPTOP, disabled = false, mode = "preferred", position = "0x0", scale = 1 })
     end
     for _, m in ipairs(others) do
         if not m.is_mirror then
@@ -58,7 +58,7 @@ end
 apply_monitor_layout()
 hl.on("hyprland.start", function() apply_monitor_layout() end)
 hl.on("monitor.added", function() apply_monitor_layout() end)
-hl.on("monitor.removed", function(m) apply_monitor_layout(m) end)
+hl.on("monitor.removed", function() apply_monitor_layout() end)
 
 
 -------------------------------
